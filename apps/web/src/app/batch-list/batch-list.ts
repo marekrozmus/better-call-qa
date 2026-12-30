@@ -2,11 +2,12 @@ import { Component, computed, signal } from '@angular/core';
 import { Batch, BatchStatus } from '../batches/batch.model';
 import { mockBatches } from '../batches/batches.mock';
 import { DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 type StatusFilter = BatchStatus | 'all';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, FormsModule],
   selector: 'app-batch-list',
   styleUrl: './batch-list.css',
   templateUrl: './batch-list.html',
@@ -26,12 +27,4 @@ export class BatchList {
       batch.productName.toLocaleLowerCase().includes(term)
     );
   });
-
-  setStatus(event: Event) {
-    this.selectedStatus.set((event.target as HTMLSelectElement).value as StatusFilter);
-  }
-
-  setSearchTerm(event: Event) {
-    this.searchTerm.set((event.target as HTMLInputElement).value);
-  }
 }

@@ -1,9 +1,10 @@
-<select (change)="setStatus($event)">
+<select [(ngModel)]="selectedStatus" aria-label="Filter by status">
   @for (status of statusOptions; track status) {
-    <option [value]="status" [selected]="status === selectedStatus()">{{ status }}</option>
+    <option [value]="status">{{ status }}</option>
   }
 </select>
-<input type="search" (input)="setSearchTerm($event)" class="border" />
+<input type="search" [(ngModel)]="searchTerm" class="border" placeholder="Search product..."
+  aria-label="Search by product name" />
 
 <table class="w-full">
   <thead>
