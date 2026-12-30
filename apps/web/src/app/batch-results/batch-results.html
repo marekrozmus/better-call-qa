@@ -1,0 +1,20 @@
+<div class="py-4">
+  <div class="flex flex-col">
+    <label for="phInput">pH</label>
+    <input type="number" [formField]="resultsForm.ph" id="phInput" />
+    @if (resultsForm.ph().touched()) {
+      @for (error of resultsForm.ph().errors(); track error.kind) {
+        <p class="text-red-600">{{ error.message }}</p>
+      }
+    }
+  </div>
+  <div class="flex flex-col">
+    <label for="assayInput" >Assay</label>
+    <input type="number" [formField]="resultsForm.assay" id="assayInput" />
+    @if (resultsForm.assay().touched()) {
+      @for (error of resultsForm.assay().errors(); track error.kind) {
+        <p class="text-red-600">{{ error.message }}</p>
+      }
+    }
+  </div>
+</div>

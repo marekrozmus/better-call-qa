@@ -2,9 +2,10 @@ import { Component, computed, inject, input } from '@angular/core';
 import { BatchService } from '../batches/batch.service';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { BatchResults } from '../batch-results/batch-results';
 
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, BatchResults],
   selector: 'app-batch-details',
   styleUrl: './batch-details.css',
   templateUrl: './batch-details.html',
