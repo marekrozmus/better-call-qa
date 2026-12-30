@@ -1,1 +1,14 @@
-<p>batch-details works!</p>
+<div>
+  @if (id() === "999") {
+    <div>Batch not found</div>
+  } @else {
+    <div>
+      <h2>{{ batch()?.productName }}</h2>
+      <div>{{ batch()?.batchNumber }}</div>
+      <div>{{ batch()?.expiryDate | date }}</div>
+      <div>{{ batch()?.status }}</div>
+    </div>
+  }
+
+  <a routerLink="/">Back to list</a>
+</div>
