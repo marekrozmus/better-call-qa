@@ -15,16 +15,23 @@ export class BatchList {
   protected readonly batches = signal<Batch[]>(mockBatches);
   protected readonly statusOptions: StatusFilter[] = ['all', 'quarantine', 'rejected', 'released'];
   protected readonly selectedStatus = signal<StatusFilter>('all');
+  protected readonly searchTerm = signal<string>('');
 
   protected readonly filteredBatches = computed(() => {
-    if (this.selectedStatus() === 'all') {
-      return this.batches();
-    }
-    return this.batches().filter((batch) => batch.status === this.selectedStatus())
+    const status = this.selectedStatus();
+    const term = this.searchTerm().trim().toLocaleLowerCase();
+
+    return this.batches().filter((batch) => 
+      (status === 'all' || status === batch.status) &&
+      batch.productName.toLocaleLowerCase().includes(term)
+    );
   });
 
   setStatus(event: Event) {
-    console.log((event.target as HTMLSelectElement).value)
     this.selectedStatus.set((event.target as HTMLSelectElement).value as StatusFilter);
+  }
+
+  setSearchTerm(event: Event) {
+    this.searchTerm.set((event.target as HTMLInputElement).value);
   }
 }

@@ -3,6 +3,7 @@
     <option [value]="status" [selected]="status === selectedStatus()">{{ status }}</option>
   }
 </select>
+<input type="search" (input)="setSearchTerm($event)" class="border" />
 
 <table class="w-full">
   <thead>
