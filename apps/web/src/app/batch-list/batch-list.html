@@ -18,7 +18,7 @@
   <tbody>
     @for (batch of filteredBatches(); track batch.id) {
       <tr>
-        <td class="p-1">{{ batch.productName }}</td>
+        <td class="p-1"><a [routerLink]="['/batches', batch.id]">{{ batch.productName }}</a></td>
         <td class="p-1">{{ batch.batchNumber }}</td>
         <td class="p-1">{{ batch.expiryDate | date }}</td>
         <td class="p-1">

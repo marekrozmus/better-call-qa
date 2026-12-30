@@ -3,11 +3,12 @@ import { BatchStatus } from '../batches/batch.model';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BatchService } from '../batches/batch.service';
+import { RouterLink } from '@angular/router';
 
 type StatusFilter = BatchStatus | 'all';
 
 @Component({
-  imports: [DatePipe, FormsModule],
+  imports: [DatePipe, FormsModule, RouterLink],
   selector: 'app-batch-list',
   styleUrl: './batch-list.css',
   templateUrl: './batch-list.html',
