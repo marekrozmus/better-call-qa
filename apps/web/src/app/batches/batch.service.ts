@@ -1,5 +1,5 @@
 import { Service, signal } from '@angular/core';
-import { Batch, TestResults } from './batch.model';
+import { Batch, BatchStatus, TestResults } from './batch.model';
 import { mockBatches } from './batches.mock';
 
 @Service()
@@ -8,5 +8,9 @@ export class BatchService {
 
   saveResults(id: string, results:TestResults) {
     this.batches.update((prev) => prev.map((batch) => batch.id === id ? ({ ...batch, results }) : batch));
+  }
+
+  setStatus(id: string, status: BatchStatus) {
+    this.batches.update((prev) => prev.map((batch) => batch.id === id ? ({ ...batch, status }) : batch));
   }
 }

@@ -35,5 +35,12 @@ export const mockBatches: Batch[] = [
     id: "5",
     productName: "Alergonex",
     status: 'quarantine'
+  },
+  {
+    batchNumber: "BCQA-2026-006",
+    expiryDate: "2030-03-12",
+    id: "6",
+    productName: "Alergonex super",
+    status: 'quarantine'
   }
 ];

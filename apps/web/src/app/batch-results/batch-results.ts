@@ -1,11 +1,7 @@
 import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { form, FormField, max, min, required } from '@angular/forms/signals';
 import { BatchService } from '../batches/batch.service';
-
-const SPEC = {
-  ph: { min: 5.5, max: 7.5 },
-  assay: { min: 95, max: 105 },
-};
+import { SPEC } from '../batches/spec';
 
 @Component({
   imports: [FormField],

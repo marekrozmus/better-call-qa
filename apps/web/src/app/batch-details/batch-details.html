@@ -8,6 +8,13 @@
     </div>
 
     <app-batch-results [batchId]="item.id" />
+
+    <div class="flex gap-4">
+      <button type="button" (click)="release()" [disabled]="releaseBlockers().length > 0"
+        class="bg-blue-400 rounded p-1 cursor-pointer disabled:bg-gray-500 disabled:cursor-default">Release</button>
+      <button type="button" (click)="reject()" [disabled]="item.status !== 'quarantine'"
+        class="bg-blue-400 rounded p-1 cursor-pointer disabled:bg-gray-500 disabled:cursor-default">Reject</button>
+    </div>
   } @else {
     <div>Batch not found</div>
   }
