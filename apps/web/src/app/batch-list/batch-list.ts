@@ -1,8 +1,8 @@
-import { Component, computed, signal } from '@angular/core';
-import { Batch, BatchStatus } from '../batches/batch.model';
-import { mockBatches } from '../batches/batches.mock';
+import { Component, computed, inject, signal } from '@angular/core';
+import { BatchStatus } from '../batches/batch.model';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { BatchService } from '../batches/batch.service';
 
 type StatusFilter = BatchStatus | 'all';
 
@@ -13,7 +13,8 @@ type StatusFilter = BatchStatus | 'all';
   templateUrl: './batch-list.html',
 })
 export class BatchList {
-  protected readonly batches = signal<Batch[]>(mockBatches);
+  private readonly batchService = inject(BatchService);
+  protected readonly batches = this.batchService.batches;
   protected readonly statusOptions: StatusFilter[] = ['all', 'quarantine', 'rejected', 'released'];
   protected readonly selectedStatus = signal<StatusFilter>('all');
   protected readonly searchTerm = signal<string>('');
