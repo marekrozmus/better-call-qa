@@ -7,6 +7,9 @@
         <p class="text-red-600">{{ error.message }}</p>
       }
     }
+    @if (phOutOfSpec() && !resultsForm.ph().invalid()) {
+      <p class="text-orange-600">pH out of spec {{ spec.ph.min }}-{{ spec.ph.max }}</p>
+    }
   </div>
   <div class="flex flex-col">
     <label for="assayInput" >Assay</label>
@@ -15,6 +18,9 @@
       @for (error of resultsForm.assay().errors(); track error.kind) {
         <p class="text-red-600">{{ error.message }}</p>
       }
+    }
+    @if (assayOutOfSpec() && !resultsForm.assay().invalid()) {
+      <p class="text-orange-600">Assay out of spec {{ spec.assay.min }}-{{ spec.assay.max }}</p>
     }
   </div>
 </div>

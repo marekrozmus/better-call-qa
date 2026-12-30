@@ -1,5 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { form, FormField, max, min, required } from '@angular/forms/signals';
+
+const SPEC = {
+  ph: { min: 5.5, max: 7.5 },
+  assay: { min: 95, max: 105 },
+};
 
 @Component({
   imports: [FormField],
@@ -8,6 +13,7 @@ import { form, FormField, max, min, required } from '@angular/forms/signals';
   templateUrl: './batch-results.html',
 })
 export class BatchResults {
+  protected readonly spec = SPEC;
   protected readonly model = signal({ ph: 7, assay: 100 });
   protected readonly resultsForm = form(this.model, (path) => {
     required(path.ph, { message: 'pH is required' });
@@ -15,5 +21,17 @@ export class BatchResults {
     max(path.ph, 14, { message: "Maximum value is 14" });
     required(path.assay, { message: 'Assay is required' });
     min(path.assay, 0, { message: "Minimum value is 0" });
+  });
+
+  protected readonly phOutOfSpec = computed(() => {
+    const ph = this.model().ph;
+
+    return ph < SPEC.ph.min || ph > SPEC.ph.max;
+  });
+
+  protected readonly assayOutOfSpec = computed(() => {
+    const assay = this.model().assay;
+
+    return assay < SPEC.assay.min || assay > SPEC.assay.max;
   });
 }
