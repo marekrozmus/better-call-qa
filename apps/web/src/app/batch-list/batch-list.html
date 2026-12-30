@@ -1,3 +1,9 @@
+<select (change)="setStatus($event)">
+  @for (status of statusOptions; track status) {
+    <option [value]="status" [selected]="status === selectedStatus()">{{ status }}</option>
+  }
+</select>
+
 <table class="w-full">
   <thead>
     <tr>
@@ -8,7 +14,7 @@
     </tr>
   </thead>
   <tbody>
-    @for (batch of batches(); track batch.id) {
+    @for (batch of filteredBatches(); track batch.id) {
       <tr>
         <td class="p-1">{{ batch.productName }}</td>
         <td class="p-1">{{ batch.batchNumber }}</td>
