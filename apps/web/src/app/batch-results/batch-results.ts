@@ -1,5 +1,6 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { form, FormField, max, min, required } from '@angular/forms/signals';
+import { BatchService } from '../batches/batch.service';
 
 const SPEC = {
   ph: { min: 5.5, max: 7.5 },
@@ -14,6 +15,7 @@ const SPEC = {
 })
 export class BatchResults {
   protected readonly spec = SPEC;
+  private readonly batchService = inject(BatchService);
   protected readonly model = signal({ ph: 7, assay: 100 });
   protected readonly resultsForm = form(this.model, (path) => {
     required(path.ph, { message: 'pH is required' });
@@ -22,6 +24,8 @@ export class BatchResults {
     required(path.assay, { message: 'Assay is required' });
     min(path.assay, 0, { message: "Minimum value is 0" });
   });
+
+  batchId = input.required<string>();
 
   protected readonly phOutOfSpec = computed(() => {
     const ph = this.model().ph;
@@ -34,4 +38,8 @@ export class BatchResults {
 
     return assay < SPEC.assay.min || assay > SPEC.assay.max;
   });
+
+  protected save() {
+    this.batchService.saveResults(this.batchId(), this.model());
+  }
 }

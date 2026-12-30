@@ -1,16 +1,16 @@
 <div>
-  @if (id() === "999") {
-    <div>Batch not found</div>
-  } @else {
+  @if (batch(); as item) {
     <div>
-      <h2>{{ batch()?.productName }}</h2>
-      <div>{{ batch()?.batchNumber }}</div>
-      <div>{{ batch()?.expiryDate | date }}</div>
-      <div>{{ batch()?.status }}</div>
+      <h2>{{ item.productName }}</h2>
+      <div>{{ item.batchNumber }}</div>
+      <div>{{ item.expiryDate | date }}</div>
+      <div>{{ item.status }}</div>
     </div>
-  }
 
-  <app-batch-results />
+    <app-batch-results [batchId]="item.id" />
+  } @else {
+    <div>Batch not found</div>
+  }
 
   <a routerLink="/">Back to list</a>
 </div>

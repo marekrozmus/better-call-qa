@@ -23,4 +23,5 @@
       <p class="text-orange-600">Assay out of spec {{ spec.assay.min }}-{{ spec.assay.max }}</p>
     }
   </div>
+  <button type="button" (click)="save()" [disabled]="resultsForm().invalid()">Save results</button>
 </div>
