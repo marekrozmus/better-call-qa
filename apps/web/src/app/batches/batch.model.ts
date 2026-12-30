@@ -7,6 +7,14 @@ export type Batch = {
   expiryDate: string;
   status: BatchStatus;
   results?: TestResults;
+  history?: AuditEntry[];
 };
 
 export type TestResults = { ph: number; assay: number };
+
+export type AuditEntry = {
+  at: string;
+  user: string;
+  action: 'results saved' | 'released' | 'rejected';
+  details: string;
+};

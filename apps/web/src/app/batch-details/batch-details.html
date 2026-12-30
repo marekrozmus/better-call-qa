@@ -1,4 +1,4 @@
-<div>
+<div class="flex flex-col gap-4">
   @if (batch(); as item) {
     <div>
       <h2>{{ item.productName }}</h2>
@@ -14,6 +14,17 @@
         class="bg-blue-400 rounded p-1 cursor-pointer disabled:bg-gray-500 disabled:cursor-default">Release</button>
       <button type="button" (click)="reject()" [disabled]="item.status !== 'quarantine'"
         class="bg-blue-400 rounded p-1 cursor-pointer disabled:bg-gray-500 disabled:cursor-default">Reject</button>
+    </div>
+
+    <div>
+      <h3 class="font-bold">History</h3>
+      <ul>
+        @for (entry of item.history; track entry.at) {
+          <li>- {{ entry.at | date: 'medium' }} | {{ entry.action }} | {{ entry.details }} | {{ entry.user }}</li>
+        } @empty {
+          <li>No entries</li>
+        }
+      </ul>
     </div>
   } @else {
     <div>Batch not found</div>

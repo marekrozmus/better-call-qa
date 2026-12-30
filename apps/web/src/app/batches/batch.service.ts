@@ -1,5 +1,5 @@
 import { effect, Service, signal } from '@angular/core';
-import { Batch, BatchStatus, TestResults } from './batch.model';
+import { AuditEntry, Batch, BatchStatus, TestResults } from './batch.model';
 import { mockBatches } from './batches.mock';
 
 const localStorageKey = 'better-call-qa.batches';
@@ -27,11 +27,33 @@ export class BatchService {
     })
   }
 
-  saveResults(id: string, results:TestResults) {
-    this.batches.update((prev) => prev.map((batch) => batch.id === id ? ({ ...batch, results }) : batch));
+  saveResults(id: string, results: TestResults) {
+    this.updateBatch(id, (batch) => {
+      const entry: AuditEntry = {
+        action: 'results saved',
+        at: new Date().toISOString(),
+        details: `pH: ${batch.results?.ph ?? '-'} -> ${results.ph}, assay: ${batch.results?.assay ?? '-'} -> ${results.assay}`,
+        user: 'Test user',
+      };
+
+      return { ...batch, results, history: [...(batch.history ?? []), entry] };
+    })
   }
 
-  setStatus(id: string, status: BatchStatus) {
-    this.batches.update((prev) => prev.map((batch) => batch.id === id ? ({ ...batch, status }) : batch));
+  setStatus(id: string, status: Exclude<BatchStatus, 'quarantine'>  ) {
+    this.updateBatch(id, (batch) => {
+      const entry: AuditEntry = {
+        action: status,
+        at: new Date().toISOString(),
+        details: `status: ${batch.status} -> ${status}`,
+        user: 'Test user',
+      };
+      
+      return { ...batch, status, history: [...(batch.history ?? []), entry] };
+    });
+  }
+
+  private updateBatch(id: string, change: (batch: Batch) => Batch) {
+    this.batches.update((prev) => prev.map((batch) => batch.id === id ? change(batch) : batch))
   }
 }
