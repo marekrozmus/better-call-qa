@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { form, FormField, max, min, required } from '@angular/forms/signals';
 import { BatchService } from '../batches/batch.service';
 
@@ -16,13 +16,16 @@ const SPEC = {
 export class BatchResults {
   protected readonly spec = SPEC;
   private readonly batchService = inject(BatchService);
-  protected readonly model = signal({ ph: 7, assay: 100 });
+  protected readonly batch = computed(() => {
+    return this.batchService.batches().find((batch) => batch.id === this.batchId());
+  });
+  protected readonly model = linkedSignal(() => this.batch()?.results ?? { ph: 7, assay: 100 });
   protected readonly resultsForm = form(this.model, (path) => {
     required(path.ph, { message: 'pH is required' });
-    min(path.ph, 0, { message: "Minimum value is 0" });
-    max(path.ph, 14, { message: "Maximum value is 14" });
+    min(path.ph, 0, { message: 'Minimum value is 0' });
+    max(path.ph, 14, { message: 'Maximum value is 14' });
     required(path.assay, { message: 'Assay is required' });
-    min(path.assay, 0, { message: "Minimum value is 0" });
+    min(path.assay, 0, { message: 'Minimum value is 0' });
   });
 
   batchId = input.required<string>();
